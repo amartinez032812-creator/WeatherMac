@@ -1,2 +1,4 @@
-# WeatherMac
-A free, native macOS interactive desktop weather application.
+# WeatherMac 0.1.0 — experimental source build
+Native AppKit prototype for Apple Silicon, macOS 13+. No network or external dependencies. Requires an approved Mac Swift toolchain (Xcode or compatible command line tools). From this folder run `bash build.sh` on a Mac with that toolchain, then open WeatherMac.app normally if allowed. If blocked, consult school IT; do not change security settings.
+
+Use the menu bar item to select snow intensity, pause, clear snow, or quit. Enable optional window geometry effects to try window-top snow and lights. Only window bounds and numeric identifiers are used; no screen capture or accessibility permission is requested. Availability varies by OS and policy. The overlay is click-through. No individual tab tracking, occlusion handling, fullscreen protection, toys, audio, or behind-window mode yet. Window snow may reset on resizing. This is source code, not a compiled or verified Mac app. Syntax parsing only was performed on Linux; AppKit compilation and visual testing remain necessary.
