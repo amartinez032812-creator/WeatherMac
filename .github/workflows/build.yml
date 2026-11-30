@@ -10,14 +10,19 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
 
     steps:
       - name: Download source
         uses: actions/checkout@v4
 
       - name: Compile WeatherMac
+        env:
+          ARCH: arm64
         run: bash build.sh
+
+      - name: Verify executable architecture
+        run: file WeatherMac.app/Contents/MacOS/WeatherMac
 
       - name: Sign application for local testing
         run: codesign --force --sign - WeatherMac.app
