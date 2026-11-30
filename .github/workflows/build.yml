@@ -1,0 +1,40 @@
+name: Build WeatherMac DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Compile WeatherMac
+        run: bash build.sh
+
+      - name: Sign application for local testing
+        run: codesign --force --sign - WeatherMac.app
+
+      - name: Create DMG
+        run: |
+          mkdir -p dmg
+          cp -R WeatherMac.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create \
+            -volname "WeatherMac" \
+            -srcfolder dmg \
+            -ov -format UDZO \
+            WeatherMac.dmg
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: WeatherMac-DMG
+          path: WeatherMac.dmg
